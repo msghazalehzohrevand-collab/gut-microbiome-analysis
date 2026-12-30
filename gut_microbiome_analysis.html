@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123f43">
+<title>پلتفرم تحلیل میکروبیوم روده</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f3f7f5;--surface:#fff;--ink:#183638;--muted:#718486;--teal:#176b68;--teal2:#238b7d;--mint:#dff1eb;--line:#e2ebe7;--gold:#c99b55;--danger:#b84e4e;--shadow:0 12px 35px rgba(25,67,62,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;font-size:14px;line-height:1.8}
+button,input,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1440px;margin:auto;padding:24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:13px}.brandmark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#1d7770,#124b50);display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px #176b6830}
+.brandmark svg{width:27px;height:27px}.brand h1{font-size:19px;margin:0;font-weight:800}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.top-tag{border:1px solid #d7e7e1;background:#edf6f2;color:#28665d;padding:7px 13px;border-radius:30px;font-size:12px}
+.hero{background:linear-gradient(115deg,#103f43,#176b68 65%,#258778);border-radius:22px;padding:28px 30px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff22;border-radius:50%;left:-70px;top:-125px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
+.hero h2{font-size:23px;margin:0 0 7px;position:relative;z-index:1}.hero p{margin:0;color:#d5e9e3;max-width:760px;position:relative;z-index:1}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px;position:relative;z-index:1}.hero-meta span{font-size:11px;border:1px solid #ffffff38;background:#ffffff12;border-radius:30px;padding:4px 10px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar,.panel,.metric{background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.sidebar{padding:13px;position:sticky;top:15px}.nav-title{font-size:11px;color:#92a3a0;padding:7px 10px 10px}
+.nav-btn{width:100%;border:0;background:transparent;color:#607577;text-align:right;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:10px;margin:2px 0;font-weight:600}
+.nav-btn .num{width:25px;height:25px;border-radius:8px;background:#f0f5f2;display:grid;place-items:center;font-size:11px;color:#62827b}
+.nav-btn.active{background:#e8f4ef;color:#176b68}.nav-btn.active .num{background:#176b68;color:white}
+.side-note{border-top:1px solid var(--line);margin-top:14px;padding:13px 8px 4px;color:#81918e;font-size:11px}
+.content{min-width:0}.page{display:none}.page.active{display:block}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:2px 0 15px}.page-head h2{font-size:18px;margin:0 0 3px}.page-head p{color:var(--muted);margin:0;font-size:12px}
+.panel{padding:19px;margin-bottom:16px}.panel h3{margin:0 0 5px;font-size:15px}.sub{font-size:12px;color:var(--muted);margin:0 0 15px}
+.upload-box{border:1.5px dashed #a9c9bd;border-radius:15px;background:#f7fbf9;padding:27px 18px;text-align:center;transition:.2s}
+.upload-box.drag{background:#e8f5ef;border-color:var(--teal)}
+.upload-icon{width:48px;height:48px;margin:0 auto 9px;border-radius:14px;background:#e3f2ec;color:#24756a;display:grid;place-items:center}
+.upload-icon svg{width:24px;height:24px}.upload-box h4{margin:0 0 4px;font-size:14px}.upload-box p{margin:0 0 14px;color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:var(--teal);color:white}.primary:hover{background:#105653}.secondary{background:#edf5f1;color:#28665d;border:1px solid #dcebe4}.outline{background:white;color:#45615d;border:1px solid var(--line)}
+input[type=file]{display:none}
+.file-info{display:none;margin-top:13px;background:#edf6f2;border-radius:10px;padding:10px 13px;font-size:12px;color:#28665d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field select,.field input[type=text]{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;color:var(--ink);outline:none}.field select:focus,.field input:focus{border-color:#5a9e8e}
+.help{font-size:11px;color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.notice{border-radius:11px;padding:11px 13px;font-size:12px;background:#fff8eb;border:1px solid #f0e2c7;color:#806333;margin-top:13px}
+.status{font-size:12px;margin-top:12px;color:var(--muted);min-height:22px}.status.error{color:var(--danger)}.status.ok{color:#24765f}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.metric{padding:15px 16px}.metric .label{font-size:11px;color:var(--muted)}.metric .value{font-size:23px;font-weight:800;margin-top:3px;color:#1d5e5a}.metric .foot{font-size:10px;color:#91a19d}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.chartbox{min-height:250px}.chartbox canvas{width:100%;height:205px;display:block}.empty{height:205px;display:grid;place-items:center;color:#9aa9a5;font-size:12px;background:#fafcfb;border-radius:10px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th{background:#f0f6f3;color:#4b6d66;font-weight:700}td,th{padding:10px 12px;text-align:right;border-bottom:1px solid #edf1ef}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:20px;background:#eaf4ef;color:#367366;padding:2px 8px;font-size:10px}
+.empty-state{text-align:center;color:var(--muted);padding:35px 15px;background:#fafcfb;border:1px dashed var(--line);border-radius:12px;font-size:12px}
+.footer{text-align:center;color:#91a09d;font-size:10px;padding:14px}
+.small-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:5px}.nav-title,.side-note{display:none}.nav-btn{min-width:max-content;width:auto;margin:0}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.shell{padding:13px}.topbar{align-items:flex-start}.top-tag{display:none}.hero{padding:22px 19px}.hero h2{font-size:19px}.grid2,.chart-grid{grid-template-columns:1fr}.page-head{display:block}.metrics{gap:8px}.metric{padding:12px}.metric .value{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand">
+    <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3c-3 3-3 6 0 9s3 6 0 9M16 3c3 3 3 6 0 9s-3 6 0 9M8 3c2 2 6 2 8 0M8 21c2-2 6-2 8 0M7 7h10M7 17h10"/></svg></div>
+    <div><h1>پلتفرم تحلیل میکروبیوم روده</h1><p>بررسی ترکیب و تنوع جامعه میکروبی</p></div>
+  </div>
+  <div class="top-tag">تحلیل داده‌های پژوهشی</div>
+</header>
+
+<section class="hero">
+  <h2>تحلیل میکروبیوم روده و بررسی الگوهای میکروبی</h2>
+  <p>داده‌های فراوانی باکتری‌ها را بارگذاری کنید، تنوع میکروبی نمونه‌ها را بسنجید و الگوهای گروه‌های سالم و مبتلا به بیماری‌های التهابی روده را مقایسه کنید.</p>
+  <div class="hero-meta"><span>تنوع میکروبی</span><span>فراوانی نسبی</span><span>مقایسه گروه‌ها</span><span>ارتباط باکتری‌ها</span></div>
+</section>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="nav-title">بخش‌های پلتفرم</div>
+  <button class="nav-btn active" data-page="upload"><span class="num">۱</span> ورود داده‌ها</button>
+  <button class="nav-btn" data-page="overview"><span class="num">۲</span> نمای کلی</button>
+  <button class="nav-btn" data-page="diversity"><span class="num">۳</span> تنوع میکروبی</button>
+  <button class="nav-btn" data-page="groups"><span class="num">۴</span> مقایسه گروه‌ها</button>
+  <button class="nav-btn" data-page="relations"><span class="num">۵</span> ارتباط باکتری‌ها</button>
+  <button class="nav-btn" data-page="report"><span class="num">۶</span> گزارش نتایج</button>
+  <div class="side-note">فایل‌های بارگذاری‌شده در همین مرورگر پردازش می‌شوند.</div>
+</aside>
+
+<main class="content">
+<section class="page active" id="page-upload">
+  <div class="page-head"><div><h2>ورود و آماده‌سازی داده‌ها</h2><p>فایل جدول فراوانی میکروبی را انتخاب کنید.</p></div></div>
+  <div class="panel">
+    <h3>بارگذاری فایل داده</h3>
+    <p class="sub">فرمت‌های قابل پشتیبانی: Excel و CSV</p>
+    <div class="upload-box" id="dropzone">
+      <div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/></svg></div>
+      <h4>فایل داده‌های میکروبی را اینجا قرار دهید</h4>
+      <p>یا برای انتخاب فایل از دستگاه خود استفاده کنید.</p>
+      <label class="btn primary" for="fileInput">انتخاب فایل</label>
+      <input id="fileInput" type="file" accept=".csv,.xlsx,.xls">
+      <div class="file-info" id="fileInfo"></div>
+    </div>
+    <div class="notice"><b>ساختار پیشنهادی فایل:</b> هر سطر یک نمونه، هر ستون یک باکتری یا تاکسون و یک ستون اختیاری برای گروه نمونه (برای مثال Healthy و IBD) باشد. مقادیر فراوانی باید عددی و نام نمونه‌ها در یک ستون مستقل باشند.</div>
+  </div>
+  <div class="panel">
+    <h3>تنظیم ستون‌ها</h3><p class="sub">پس از بارگذاری فایل، ستون‌های مربوط را مشخص کنید.</p>
+    <div class="grid2">
+      <div class="field"><label for="sampleCol">ستون شناسه نمونه</label><select id="sampleCol" disabled><option>ابتدا فایل را بارگذاری کنید</option></select></div>
+      <div class="field"><label for="groupCol">ستون گروه نمونه (اختیاری)</label><select id="groupCol" disabled><option>بدون گروه‌بندی</option></select><div class="help">برای مقایسه گروه سالم و IBD استفاده می‌شود.</div></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="analyzeBtn" disabled>شروع تحلیل داده‌ها</button>
+      <button class="btn secondary" id="sampleBtn">مشاهده داده نمونه</button>
+      <button class="btn outline" id="resetBtn">پاک‌کردن داده‌ها</button>
+    </div>
+    <div class="status" id="uploadStatus">هنوز فایلی بارگذاری نشده است.</div>
+  </div>
+</section>
+
+<section class="page" id="page-overview">
+  <div class="page-head"><div><h2>نمای کلی داده‌ها</h2><p>خلاصه‌ای از ساختار مجموعه داده بارگذاری‌شده.</p></div><span class="pill" id="dataState">بدون داده</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="label">تعداد نمونه‌ها</div><div class="value" id="mSamples">—</div><div class="foot">نمونه‌های واردشده</div></div>
+    <div class="metric"><div class="label">تعداد تاکسون‌ها</div><div class="value" id="mTaxa">—</div><div class="foot">ستون‌های فراوانی</div></div>
+    <div class="metric"><div class="label">گروه‌های شناسایی‌شده</div><div class="value" id="mGroups">—</div><div class="foot">بر اساس ستون گروه</div></div>
+    <div class="metric"><div class="label">مقادیر خالی</div><div class="value" id="mMissing">—</div><div class="foot">در داده‌های فراوانی</div></div>
+  </div>
+  <div class="panel"><h3>پیش‌نمایش داده‌ها</h3><p class="sub">چند سطر نخست از جدول بارگذاری‌شده.</p><div id="preview" class="empty-state">برای مشاهده پیش‌نمایش، ابتدا داده‌ها را بارگذاری و تحلیل کنید.</div></div>
+</section>
+
+<section class="page" id="page-diversity">
+  <div class="page-head"><div><h2>تحلیل تنوع میکروبی</h2><p>محاسبه شاخص‌های آلفا تنوع برای هر نمونه.</p></div></div>
+  <div class="metrics">
+    <div class="metric"><div class="label">میانگین شانون</div><div class="value" id="avgShannon">—</div><div class="foot">شاخص Shannon</div></div>
+    <div class="metric"><div class="label">میانگین سیمپسون</div><div class="value" id="avgSimpson">—</div><div class="foot">۱ منهای شاخص Simpson</div></div>
+    <div class="metric"><div class="label">میانگین غنای تاکسونی</div><div class="value" id="avgRichness">—</div><div class="foot">تعداد تاکسون‌های غیرصفر</div></div>
+    <div class="metric"><div class="label">میانگین یکنواختی</div><div class="value" id="avgEvenness">—</div><div class="foot">Pielou's evenness</div></div>
+  </div>
+  <div class="panel chartbox"><h3>شاخص شانون در نمونه‌ها</h3><p class="sub">مقایسه مقدار شاخص تنوع بین نمونه‌ها.</p><div id="diversityChart" class="empty">پس از تحلیل داده‌ها، نمودار نمایش داده می‌شود.</div></div>
+  <div class="panel"><h3>جدول شاخص‌های تنوع</h3><div id="diversityTable" class="empty-state">داده‌ای برای نمایش وجود ندارد.</div></div>
+</section>
+
+<section class="page" id="page-groups">
+  <div class="page-head"><div><h2>مقایسه گروه‌ها</h2><p>مقایسه شاخص‌های تنوع و فراوانی بین گروه‌های نمونه.</p></div></div>
+  <div class="panel chartbox"><h3>میانگین تنوع شانون در گروه‌ها</h3><p class="sub">مقایسه بر اساس گروه‌های تعریف‌شده در فایل ورودی.</p><div id="groupChart" class="empty">برای این تحلیل، وجود ستون گروه در فایل ضروری است.</div></div>
+  <div class="panel"><h3>خلاصه شاخص‌ها بر اساس گروه</h3><div id="groupTable" class="empty-state">ستون گروه انتخاب نشده یا داده‌ای موجود نیست.</div></div>
+  <div class="panel"><h3>تاکسون‌های با بیشترین فراوانی میانگین</h3><p class="sub">پنج تاکسون پرتکرار در کل نمونه‌ها.</p><div id="topTaxa" class="empty-state">پس از تحلیل داده‌ها نمایش داده می‌شود.</div></div>
+</section>
+
+<section class="page" id="page-relations">
+  <div class="page-head"><div><h2>بررسی ارتباط باکتری‌ها</h2><p>محاسبه همبستگی بین فراوانی تاکسون‌ها در نمونه‌ها.</p></div></div>
+  <div class="panel">
+    <h3>همبستگی بین تاکسون‌ها</h3><p class="sub">ارتباط خطی با ضریب همبستگی پیرسون بر اساس فراوانی نسبی بررسی می‌شود.</p>
+    <div class="notice">همبستگی مثبت یا منفی به‌تنهایی به معنی تعامل مستقیم، رابطه علّی یا اثر زیستی قطعی بین باکتری‌ها نیست.</div>
+    <div id="correlationTable" class="empty-state">پس از تحلیل داده‌ها، قوی‌ترین همبستگی‌ها نمایش داده می‌شوند.</div>
+  </div>
+</section>
+
+<section class="page" id="page-report">
+  <div class="page-head"><div><h2>گزارش نتایج</h2><p>خلاصه تحلیل‌ها و دریافت خروجی قابل استفاده.</p></div></div>
+  <div class="panel">
+    <h3>خلاصه مجموعه داده</h3><div id="reportSummary" class="empty-state">ابتدا داده‌ها را تحلیل کنید.</div>
+    <div class="actions"><button class="btn primary" id="downloadDiversity" disabled>دریافت جدول تنوع (CSV)</button><button class="btn secondary" id="downloadSummary" disabled>دریافت خلاصه نتایج (CSV)</button></div>
+  </div>
+</section>
+<div class="footer">پلتفرم پژوهشی تحلیل میکروبیوم روده · نتایج وابسته به کیفیت و ساختار داده ورودی هستند.</div>
+</main>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let rawRows=[], headers=[], records=[], taxa=[], groupField='', sampleField='', fileLabel='';
+const fmt=(n,d=3)=>Number.isFinite(n)?n.toFixed(d):'—';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showStatus(msg,type=''){ $('uploadStatus').textContent=msg;$('uploadStatus').className='status '+type; }
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===page));}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function parseCSV(text){
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());
+ if(!lines.length) return [];
+ const delim=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?';':',';
+ return lines.map(line=>{let out=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===delim&&!q){out.push(v);v=''}else v+=c}out.push(v);return out;});
+}
+function setRows(matrix,name){
+ if(!matrix||matrix.length<2) throw Error('فایل باید شامل سطر عنوان ستون‌ها و حداقل یک نمونه باشد.');
+ headers=matrix[0].map((h,i)=>String(h??'').trim()||`ستون ${i+1}`);
+ rawRows=matrix.slice(1).filter(r=>r.some(v=>String(v??'').trim()!=='')).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??''])));
+ fileLabel=name; populateSelects();$('fileInfo').style.display='block';$('fileInfo').textContent=`فایل انتخاب‌شده: ${name} · ${rawRows.length.toLocaleString('fa-IR')} سطر داده`;
+ $('analyzeBtn').disabled=false;showStatus('فایل با موفقیت خوانده شد. ستون شناسه نمونه و در صورت وجود ستون گروه را انتخاب کنید.','ok');
+}
+function populateSelects(){
+ const opts=headers.map(h=>`<option value="${esc(h)}">${esc(h)}</option>`).join('');
+ $('sampleCol').innerHTML='<option value="">انتخاب ستون</option>'+opts;
+ $('groupCol').innerHTML='<option value="">بدون گروه‌بندی</option>'+opts;
+ $('sampleCol').disabled=false;$('groupCol').disabled=false;
+ const likelyGroup=headers.find(h=>/group|گروه|status|condition|class|disease/i.test(h));
+ const likelySample=headers.find(h=>/sample|نمونه|id|شناسه/i.test(h));
+ $('sampleCol').value=likelySample||'';
+ $('groupCol').value=likelyGroup||'';
+}
+$('fileInput').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  let matrix;
+  if(/\.csv$/i.test(f.name)){matrix=parseCSV(await f.text());}
+  else{
+   if(!window.XLSX)throw Error('کتابخانه خواندن Excel بارگذاری نشده است. اتصال اینترنت را بررسی کنید یا فایل CSV بارگذاری کنید.');
+   const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+  }
+  setRows(matrix,f.name);
+ }catch(err){showStatus(err.message,'error');}
+});
+const dz=$('dropzone');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag')}));
+dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$('fileInput').files=dt.files;$('fileInput').dispatchEvent(new Event('change'));});
+$('sampleBtn').addEventListener('click',()=>{
+ const data=[
+ ['Sample_ID','Group','Bacteroides','Faecalibacterium','Escherichia','Roseburia','Bifidobacterium','Akkermansia'],
+ ['S01','Healthy',120,85,12,76,44,38],['S02','Healthy',110,92,9,81,50,42],['S03','Healthy',130,78,14,69,48,35],
+ ['S04','IBD',170,22,95,18,15,12],['S05','IBD',155,28,88,24,18,9],['S06','IBD',182,19,110,15,12,8],
+ ['S07','Healthy',105,89,11,84,52,45],['S08','IBD',165,25,102,20,14,10]
+ ];
+ setRows(data,'داده نمونه نمایشی.csv');showStatus('داده نمونه نمایشی بارگذاری شد. این مقادیر ساختگی هستند و فقط برای آزمایش عملکرد پلتفرم استفاده می‌شوند.','ok');
+});
+function mean(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:0}
+function diversity(vals){
+ const total=vals.reduce((a,b)=>a+b,0), nz=vals.filter(v=>v>0);
+ if(total<=0)return {shannon:0,simpson:0,richness:0,evenness:0};
+ const p=nz.map(v=>v/total),sh=-p.reduce((s,x)=>s+x*Math.log(x),0),sim=1-p.reduce((s,x)=>s+x*x,0);
+ return {shannon:sh,simpson:sim,richness:nz.length,evenness:nz.length>1?sh/Math.log(nz.length):0};
+}
+function pearson(a,b){
+ const ma=mean(a),mb=mean(b);let num=0,da=0,db=0;
+ for(let i=0;i<a.length;i++){let x=a[i]-ma,y=b[i]-mb;num+=x*y;da+=x*x;db+=y*y;}
+ return da&&db?num/Math.sqrt(da*db):0;
+}
+function drawBars(containerId,labels,values){
+ const el=$(containerId);if(!values.length){el.className='empty';el.textContent='داده‌ای برای نمایش وجود ندارد.';return;}
+ el.className='';const w=700,h=205,pad=30,top=15,bottom=48,max=Math.max(...values,0.01);
+ const barW=Math.max(12,Math.min(42,(w-2*pad)/values.length*.58)),step=(w-2*pad)/values.length;
+ let bars=values.map((v,i)=>{let bh=(h-top-bottom)*v/max,x=pad+i*step+(step-barW)/2,y=h-bottom-bh;return `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="5" fill="#238b7d"/><text x="${x+barW/2}" y="${h-bottom+17}" text-anchor="middle" font-size="10" fill="#718486">${esc(labels[i]).slice(0,9)}</text><text x="${x+barW/2}" y="${y-5}" text-anchor="middle" font-size="10" fill="#315d57">${fmt(v,2)}</text>`}).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%" height="205" role="img"><line x1="${pad}" y1="${h-bottom}" x2="${w-pad}" y2="${h-bottom}" stroke="#dce8e2"/>${bars}</svg>`;
+}
+function tableHTML(cols,rows){return `<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function analyze(){
+ sampleField=$('sampleCol').value;groupField=$('groupCol').value;
+ if(!sampleField){showStatus('لطفاً ستون شناسه نمونه را انتخاب کنید.','error');return;}
+ const excluded=[sampleField,groupField].filter(Boolean);
+ taxa=headers.filter(h=>!excluded.includes(h));
+ if(!taxa.length){showStatus('ستون عددی مربوط به فراوانی تاکسون‌ها پیدا نشد.','error');return;}
+ let bad=[];
+ records=rawRows.map((r,i)=>{
+  const vals=taxa.map(t=>{let x=String(r[t]??'').trim().replace(',','.');if(x==='')return 0;let n=Number(x);if(!Number.isFinite(n)||n<0){bad.push(`${i+1}:${t}`);return NaN;}return n;});
+  return {id:String(r[sampleField]||`Sample ${i+1}`),group:groupField?String(r[groupField]||'نامشخص'):'',vals};
+ });
+ if(bad.length){showStatus('در ستون‌های فراوانی مقدار غیرعددی یا منفی وجود دارد. لطفاً فایل را اصلاح کنید.','error');return;}
+ if(records.some(r=>r.vals.reduce((a,b)=>a+b,0)===0)){showStatus('حداقل یک نمونه مجموع فراوانی صفر دارد؛ آن را بررسی و اصلاح کنید.','error');return;}
+ records.forEach(r=>r.div=diversity(r.vals));
+ renderAll();showStatus('تحلیل با موفقیت انجام شد. نتایج بر اساس داده‌های واردشده محاسبه شده‌اند.','ok');$('dataState').textContent='تحلیل انجام شد';
+}
+$('analyzeBtn').addEventListener('click',analyze);
+function renderAll(){
+ const groups=[...new Set(records.map(r=>r.group).filter(Boolean))],missing=rawRows.reduce((s,r)=>s+taxa.filter(t=>r[t]===''||r[t]===null||r[t]===undefined).length,0);
+ $('mSamples').textContent=records.length.toLocaleString('fa-IR');$('mTaxa').textContent=taxa.length.toLocaleString('fa-IR');$('mGroups').textContent=(groupField?groups.length:0).toLocaleString('fa-IR');$('mMissing').textContent=missing.toLocaleString('fa-IR');
+ $('preview').innerHTML=tableHTML(headers.slice(0,8),rawRows.slice(0,5).map(r=>headers.slice(0,8).map(h=>r[h])));
+ const avg=k=>mean(records.map(r=>r.div[k]));
+ $('avgShannon').textContent=fmt(avg('shannon'));$('avgSimpson').textContent=fmt(avg('simpson'));$('avgRichness').textContent=fmt(avg('richness'),1);$('avgEvenness').textContent=fmt(avg('evenness'));
+ drawBars('diversityChart',records.map(r=>r.id),records.map(r=>r.div.shannon));
+ $('diversityTable').innerHTML=tableHTML(['شناسه نمونه','گروه','Shannon','Simpson (1-D)','غنای تاکسونی','یکنواختی'],records.map(r=>[r.id,r.group||'—',fmt(r.div.shannon),fmt(r.div.simpson),r.div.richness,fmt(r.div.evenness)]));
+ if(groupField){
+  const gs=groups.map(g=>({g,rs:records.filter(r=>r.group===g)}));
+  drawBars('groupChart',gs.map(x=>x.g),gs.map(x=>mean(x.rs.map(r=>r.div.shannon))));
+  $('groupTable').innerHTML=tableHTML(['گروه','تعداد نمونه','میانگین Shannon','میانگین Simpson','میانگین غنا'],gs.map(x=>[x.g,x.rs.length,fmt(mean(x.rs.map(r=>r.div.shannon))),fmt(mean(x.rs.map(r=>r.div.simpson))),fmt(mean(x.rs.map(r=>r.div.richness)),1)]));
+ }else{$('groupChart').className='empty';$('groupChart').textContent='برای این تحلیل، ستون گروه را در بخش ورود داده‌ها انتخاب کنید.';$('groupTable').textContent='ستون گروه انتخاب نشده است.'}
+ const top=taxa.map((t,j)=>({t,avg:mean(records.map(r=>r.vals[j]/r.vals.reduce((a,b)=>a+b,0)*100))})).sort((a,b)=>b.avg-a.avg).slice(0,5);
+ $('topTaxa').innerHTML=tableHTML(['تاکسون','میانگین فراوانی نسبی (%)'],top.map(x=>[x.t,fmt(x.avg,2)]));
+ const pairs=[];
+ for(let i=0;i<taxa.length;i++)for(let j=i+1;j<taxa.length;j++){
+  const a=records.map(r=>r.vals[i]/r.vals.reduce((x,y)=>x+y,0)),b=records.map(r=>r.vals[j]/r.vals.reduce((x,y)=>x+y,0));
+  pairs.push({a:taxa[i],b:taxa[j],r:pearson(a,b)});
+ }
+ pairs.sort((x,y)=>Math.abs(y.r)-Math.abs(x.r));
+ $('correlationTable').innerHTML=pairs.length?tableHTML(['تاکسون اول','تاکسون دوم','ضریب همبستگی پیرسون'],pairs.slice(0,20).map(x=>[x.a,x.b,fmt(x.r,3)])):'برای محاسبه همبستگی حداقل دو تاکسون لازم است.';
+ $('reportSummary').innerHTML=`<p>نام فایل: <b>${esc(fileLabel)}</b></p><p>تعداد نمونه‌ها: <b>${records.length}</b> · تعداد تاکسون‌ها: <b>${taxa.length}</b></p><p>میانگین شاخص شانون: <b>${fmt(avg('shannon'))}</b> · میانگین غنای تاکسونی: <b>${fmt(avg('richness'),1)}</b></p><p>گروه‌بندی: <b>${groupField?esc(groups.join('، ')):'تعریف نشده'}</b></p><p>این گزارش توصیفی است و به‌تنهایی نتیجه‌گیری بالینی یا اثبات رابطه علّی ارائه نمی‌کند.</p>`;
+ $('downloadDiversity').disabled=false;$('downloadSummary').disabled=false;
+}
+function downloadCSV(name,rows){
+ const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+$('downloadDiversity').addEventListener('click',()=>downloadCSV('microbiome_diversity.csv',[['Sample_ID','Group','Shannon','Simpson_1_minus_D','Richness','Evenness'],...records.map(r=>[r.id,r.group,r.div.shannon,r.div.simpson,r.div.richness,r.div.evenness])]));
+$('downloadSummary').addEventListener('click',()=>downloadCSV('microbiome_summary.csv',[['Metric','Value'],['Samples',records.length],['Taxa',taxa.length],['Mean_Shannon',mean(records.map(r=>r.div.shannon))],['Mean_Simpson',mean(records.map(r=>r.div.simpson))],['Mean_Richness',mean(records.map(r=>r.div.richness))],['Group_Column',groupField||'Not selected']]));
+$('resetBtn').addEventListener('click',()=>{
+ rawRows=[];headers=[];records=[];taxa=[];fileLabel='';$('fileInput').value='';$('fileInfo').style.display='none';$('sampleCol').innerHTML='<option>ابتدا فایل را بارگذاری کنید</option>';$('groupCol').innerHTML='<option>بدون گروه‌بندی</option>';$('sampleCol').disabled=true;$('groupCol').disabled=true;$('analyzeBtn').disabled=true;
+ showStatus('داده‌ها پاک شدند.');$('dataState').textContent='بدون داده';['mSamples','mTaxa','mGroups','mMissing','avgShannon','avgSimpson','avgRichness','avgEvenness'].forEach(id=>$(id).textContent='—');
+ ['preview','diversityTable','groupTable','topTaxa','correlationTable','reportSummary'].forEach(id=>$(id).innerHTML='<div class="empty-state">داده‌ای برای نمایش وجود ندارد.</div>');
+ ['diversityChart','groupChart'].forEach(id=>{$(id).className='empty';$(id).textContent='پس از بارگذاری و تحلیل داده‌ها نمایش داده می‌شود.'});
+ $('downloadDiversity').disabled=true;$('downloadSummary').disabled=true;
+});
+</script>
+</body>
+</html>
